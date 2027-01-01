@@ -1,0 +1,324 @@
+/* LinguaMorpha in the look of hansbakkerapps.nl
+   The font, colours, menu, buttons and tables are those of the other apps'
+   pages: assets/site.css in the repository jjabakker.github.io. Change a
+   colour there and here. Sizes are in rem: in this theme 1rem is 20px. */
+
+:root, [data-md-color-scheme="default"] {
+  --navy: #22396F;
+  --text: #1d1d1f;
+  --muted: #5f6368;
+  --line: #e3e5ea;
+  --bg: #ffffff;
+  --card: #f6f7f9;
+}
+@media (prefers-color-scheme: dark) {
+  :root, [data-md-color-scheme="default"] {
+    color-scheme: dark;
+    --navy: #8fa8e6;
+    --text: #ececf0;
+    --muted: #a3a7b0;
+    --line: #33363d;
+    --bg: #17181b;
+    --card: #202227;
+  }
+}
+:root, [data-md-color-scheme="default"] {
+  --md-default-bg-color: var(--bg);
+  --md-default-fg-color: var(--text);
+  --md-default-fg-color--light: var(--muted);
+  --md-default-fg-color--lighter: color-mix(in srgb, var(--muted) 55%, transparent);
+  --md-default-fg-color--lightest: var(--line);
+  --md-primary-fg-color: var(--bg);
+  --md-primary-bg-color: var(--text);
+  --md-primary-bg-color--light: var(--muted);
+  --md-accent-fg-color: var(--navy);
+  --md-accent-fg-color--transparent: color-mix(in srgb, var(--navy) 10%, transparent);
+  --md-typeset-color: var(--text);
+  --md-typeset-a-color: var(--navy);
+  --md-typeset-table-color: var(--line);
+  --md-code-bg-color: var(--card);
+  --md-code-fg-color: var(--text);
+  --md-admonition-bg-color: var(--bg);
+  --md-admonition-fg-color: var(--text);
+  --md-footer-bg-color: var(--bg);
+  --md-footer-bg-color--dark: var(--bg);
+  --md-footer-fg-color: var(--muted);
+  --md-footer-fg-color--light: var(--muted);
+  --md-footer-fg-color--lighter: var(--muted);
+  --md-code-font: ui-monospace, Menlo;
+}
+
+.md-grid { max-width: 1240px; }
+.md-typeset { font-size: 0.85rem; line-height: 1.6; }
+.md-typeset h1 { font-size: 1.7rem; line-height: 1.2; font-weight: 700; letter-spacing: 0; color: var(--text); margin: 0 0 0.9rem; }
+.md-typeset h2 { font-size: 1.1rem; line-height: 1.3; font-weight: 700; letter-spacing: 0; margin: 1.8em 0 0.4em; padding-top: 1em; border-top: 1px solid var(--line); }
+.md-typeset h3 { font-size: 0.9rem; font-weight: 700; letter-spacing: 0; margin: 1.4em 0 0.3em; }
+.md-typeset hr { display: none; }   /* an h2 has its own line */
+.md-content article h2 { clear: both; }
+.md-typeset a { text-decoration: underline; }
+.md-typeset a:hover { color: var(--navy); }
+.md-typeset a.headerlink { text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; border-radius: 4px; }
+
+/* ---------- The menu at the top (overrides/partials/header.html) ---------- */
+.md-header, .md-header--shadow { background: var(--bg); color: var(--text); box-shadow: none; border-bottom: 1px solid var(--line); }
+.md-header__inner { gap: 0 0.4rem; min-height: 2.9rem; }
+.lm-brand { margin-right: auto; font-size: 0.85rem; line-height: 1.25; white-space: nowrap; color: var(--muted); }
+.lm-brand > a:first-child { font-weight: 600; color: var(--text); }
+.lm-brand .md-header__button.md-logo { display: inline; vertical-align: baseline; margin: 0; padding: 0; color: var(--muted); }
+.lm-links { display: flex; align-items: center; gap: 0.9rem; font-size: 0.8rem; white-space: nowrap; }
+.lm-links a { color: var(--muted); }
+.lm-links a:hover, .lm-links a[aria-current] { color: var(--text); }
+.lm-links a[aria-current] { font-weight: 600; }
+.lm-links a.get { background: #22396F; color: #fff; font-weight: 600; border-radius: 8px; padding: 0.2rem 0.7rem; }
+.md-tabs { background: var(--bg); color: var(--text); }
+.md-tabs__link { color: var(--muted); opacity: 1; font-size: 0.75rem; }
+.md-tabs__link:hover, .md-tabs__item--active .md-tabs__link { color: var(--text); }
+.md-tabs__item--active .md-tabs__link { font-weight: 600; }
+body.lm-home .md-tabs { display: none; }
+.md-search__form { border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.md-search__form:hover { background: var(--card); }
+.md-search__input::placeholder, .md-search__input ~ .md-search__icon { color: var(--muted); }
+@media screen and (min-width: 60em) { .md-search__inner { width: 9.5rem; } }
+.md-header__button.lm-language-button { display: inline-flex; align-items: center; width: auto; gap: 0.3rem; margin: 0.2rem; padding: 0.3rem; color: var(--muted); }
+.lm-language-button svg { height: 0.9rem; width: 0.9rem; }
+.lm-language-name { font-size: 0.75rem; line-height: 1; }
+.md-select__inner { background: var(--bg); }
+@media screen and (min-width: 60em) and (max-width: 70em) { .md-search__inner { width: 6rem; } .lm-links { gap: 0.5rem; } }
+@media screen and (max-width: 59.984375em) { .lm-links a:not(.get) { display: none; } }
+@media screen and (max-width: 44.984375em) {
+  .lm-links { display: none; }
+  .lm-brand > a:first-child { display: block; font-size: 0.65rem; font-weight: 400; color: var(--muted); }
+  .lm-brand .dot { display: none; }
+  .lm-brand .md-header__button.md-logo { font-weight: 600; color: var(--text); }
+}
+
+/* ---------- The topics at the left ---------- */
+.md-nav { font-size: 0.75rem; line-height: 1.35; }
+.md-nav__link { color: var(--text); }
+.md-nav__item .md-nav__link--active, .md-nav__item .md-nav__link--active code { color: var(--navy); font-weight: 600; }
+.md-sidebar--primary .md-nav__link--passed { color: var(--text); }
+@media screen and (min-width: 60em) {
+  .md-sidebar--primary .md-nav--primary > .md-nav__title { display: none; }
+  .md-sidebar--primary .md-nav__item .md-nav .md-nav__item { padding-left: 0.3rem; }
+  .md-sidebar--primary .md-nav__item--nested > .md-nav { padding-left: 0.3rem; }
+}
+@media screen and (min-width: 76.25em) { .md-sidebar--primary { width: 13.5rem; } }
+.md-nav--primary .md-nav__title, .md-nav--primary .md-nav__title[for="__drawer"] { background: var(--card); color: var(--text); }
+#nav-expand-btn { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 7px; font-size: 0.7rem; padding: 3px 10px; margin-top: 4px; cursor: pointer; }
+#nav-expand-btn:hover { color: var(--text); background: var(--card); }
+body.hide-integrated-toc .md-sidebar--primary .md-nav__item--active > .md-nav { display: none; }
+
+/* ---------- Collapsible integrated TOC (click active page title) ---------- */
+.md-sidebar--primary .md-nav__item--active.toc-collapsed > nav.md-nav,
+.md-sidebar--primary .md-nav__item--active.toc-collapsed > .md-nav {
+  display: none;
+}
+
+/* The chevron for a page's own integrated TOC. Material draws one only for a
+   section of pages, so a single page with headings expanded in the sidebar
+   looked like a dead end. Drawn as a rotated border rather than an icon font
+   so it inherits the link's colour and needs no asset. */
+.md-sidebar--primary .md-nav__link.lm-toc-toggle {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.md-sidebar--primary .lm-toc-icon {
+  flex: none;
+  margin-left: auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  opacity: 0.55;
+  transform: rotate(45deg);          /* pointing down: expanded */
+  transition: transform 0.2s ease;
+}
+
+/* Pointing right: collapsed, matching Material's own closed sections. */
+.md-sidebar--primary .toc-collapsed > .md-nav__link .lm-toc-icon {
+  transform: rotate(-45deg);
+}
+
+/* ---------- Side menu docked on laptop-width windows ----------
+   Material docks the page menu beside the text only from 76.25em (1220 px)
+   up; narrower, it becomes a drawer that slides over the text. A Mac
+   browser window is often narrower than that, so from 60em up the menu
+   stays docked, with Material's own wide-screen rules repeated here for
+   that range. Below 60em (phones) the drawer is unchanged. */
+@media screen and (min-width: 60em) and (max-width: 76.234375em) {
+  .md-header__button[for="__drawer"] { display: none; }
+  .md-overlay { display: none; }
+
+  [dir=ltr] .md-sidebar--primary { left: auto; }
+  .md-sidebar--primary {
+    position: sticky;
+    top: 2.4rem;
+    height: 0;
+    transform: none !important;
+    box-shadow: none !important;
+    background-color: transparent;
+    transition: none;
+    z-index: auto;
+  }
+  .md-sidebar--primary .md-sidebar__scrollwrap {
+    position: static;
+    overflow-y: auto;
+    margin: 0 .2rem;
+    height: calc(100vh - 3.6rem);
+    padding-bottom: .6rem;
+    box-sizing: border-box;
+  }
+  [dir=ltr] .md-sidebar--primary:not([hidden]) ~ .md-content > .md-content__inner { margin-left: 1.2rem; }
+
+  .md-nav--primary, .md-nav--primary .md-nav {
+    position: static;
+    height: auto;
+    display: block;
+    background-color: transparent;
+    z-index: auto;
+  }
+  .md-nav--primary .md-nav__title { display: none; }
+  .md-sidebar--primary[hidden] { display: none; }   /* the front page */
+  /* The open page: its link with its own headings under it, not the drawer's button. */
+  .md-nav--primary .md-nav__link[for="__toc"] { display: none; }
+  .md-nav--primary .md-nav__link[for="__toc"] ~ .md-nav__link { display: flex; }
+  .md-nav--primary .md-nav__item--active > .md-nav--secondary { grid-template-rows: minmax(.4rem, 1fr); opacity: 1; visibility: visible; }
+  .md-nav--primary .md-nav__item { border-top: 0; font-size: .7rem; line-height: 1.3; }
+  .md-nav--primary .md-nav__link { padding: 0; margin-top: .625em; }
+  [dir=ltr] .md-nav--primary .md-nav__list { padding-left: .6rem; }
+  .md-nav--primary .md-nav__list { padding-bottom: .4rem; overflow: visible; box-shadow: none; }
+  [dir=ltr] .md-nav--primary .md-nav__item > .md-nav__link { margin-right: .4rem; }
+
+  .md-nav--primary .md-nav__link .md-nav__icon { font-size: inherit; height: .9rem; width: .9rem; margin-right: 0; }
+  .md-nav--primary .md-nav__link .md-nav__icon:after { transition: transform .25s; }
+  .md-nav__item--nested .md-nav__toggle:checked ~ .md-nav__link .md-nav__icon:after { transform: rotate(90deg); }
+
+  .md-nav__toggle ~ .md-nav {
+    display: grid;
+    grid-template-rows: minmax(.4rem, 0fr);
+    opacity: 0;
+    visibility: collapse;
+    transform: none;
+    transition: grid-template-rows .25s cubic-bezier(.86,0,.07,1), opacity .25s, visibility 0ms .25s;
+  }
+  .md-nav__toggle ~ .md-nav > .md-nav__list { overflow: hidden; }
+  .md-nav__toggle:checked ~ .md-nav,
+  .md-nav__toggle.md-toggle--indeterminate ~ .md-nav {
+    grid-template-rows: minmax(.4rem, 1fr);
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+/* ---------- Tables, notes and the device tabs ---------- */
+.md-typeset table:not([class]) { background: transparent; border: 0; border-radius: 0; box-shadow: none; font-size: inherit; }
+.md-typeset table:not([class]) th, .md-typeset table:not([class]) td { padding: 8px 14px 8px 0; border: 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.md-typeset table:not([class]) th { font-weight: 700; }
+/* Safari makes a first column as narrow as it can. */
+.md-typeset table:not([class]) :is(th, td):first-child { min-width: min(9rem, 30vw); }
+.md-typeset table:not([class]) tbody tr:hover { background: transparent; box-shadow: none; }
+.md-typeset .admonition, .md-typeset details { border: 0; border-radius: 10px; background: var(--card); box-shadow: none; font-size: 0.8rem; }
+.md-typeset .admonition-title, .md-typeset summary { border-radius: 10px 10px 0 0; }
+.md-typeset .tabbed-labels > label { font-size: 0.75rem; }
+.md-typeset .tabbed-labels a { text-decoration: none; }
+.md-typeset code { border-radius: 5px; }
+
+/* ---------- Pictures ---------- */
+.screenshot-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; margin: 1.2rem 0 1.6rem; align-items: start; }
+.screenshot-item { text-align: center; }
+.screenshot-item img { display: block; width: 100%; max-width: 260px; height: auto; margin: 0 auto 0.6rem; border: 1px solid var(--line); border-radius: 12px; }
+.screenshot-item strong { display: block; }
+.md-typeset .screenshot-item p { margin: 0; font-size: 0.75rem; color: var(--muted); }
+/* A Mac picture is wide and brings its own window corners and shadow. */
+.screenshot-gallery.is-mac { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.screenshot-gallery.is-mac .screenshot-item img { max-width: 620px; border: 0; border-radius: 0; }
+@media (max-width: 600px) {
+  .screenshot-gallery { grid-template-columns: repeat(2, 1fr); }
+  .screenshot-gallery.is-mac { grid-template-columns: 1fr; }
+}
+/* The user guide's pictures (Scripts/generate_web_guide.py): a tab per device. */
+.lm-shots { margin: 0.5rem 0 1.5rem; }
+.lm-shots img { display: block; margin: 0 auto; border: 1px solid var(--line); border-radius: 12px; }
+.lm-shots img.lm-shot-iphone { max-width: 280px; width: 100%; }
+.lm-shots img.lm-shot-ipad { max-width: 520px; width: 100%; }
+.lm-shots img.lm-shot-mac { max-width: 100%; border: 0; border-radius: 0; }
+
+/* ---------- The front page ---------- */
+.hero-section { text-align: center; padding-top: 0.6rem; }
+.hero-section::before { content: ""; display: block; width: 88px; height: 88px; margin: 0 auto 0.9rem; border-radius: 20px; background: url(../images/app-icon.png) center / cover; box-shadow: 0 2px 8px rgba(0,0,0,0.18); }
+.md-typeset .hero-section h1 { font-size: 0.95rem; color: var(--muted); font-weight: 600; margin: 0; }
+.md-typeset .hero-section h2 { font-size: clamp(1.7rem, 5vw, 2.5rem); line-height: 1.1; border: 0; padding: 0; margin: 0.2em auto 0.5em; max-width: 16em; text-wrap: balance; }
+.md-typeset .hero-section > p { max-width: 40em; margin: 0 auto 1rem; color: var(--muted); text-wrap: pretty; }
+.md-typeset .hero-section > p strong { font-weight: 400; }
+.language-doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 1rem 0; }
+@media (max-width: 800px) { .language-doors { grid-template-columns: 1fr; } }
+.md-typeset a.language-door { display: flex; flex-direction: column; background: var(--card); border-radius: 12px; padding: 1rem 1.1rem; color: var(--text); text-decoration: none; }
+.md-typeset a.language-door:hover { outline: 2px solid var(--navy); }
+.language-door-glyph { font: 600 1.9rem/1 Georgia, "Times New Roman", serif; color: var(--navy); }
+.language-door-name { font-size: 1.1rem; font-weight: 700; margin: 0.4rem 0 0.2rem; }
+.language-door-text { font-size: 0.8rem; line-height: 1.5; }
+.md-typeset .hero-aside { font-size: 0.78rem; color: var(--muted); }
+.md-typeset .grid.cards > ul > li { background: var(--card); border: 0; border-radius: 12px; }
+.md-typeset .grid.cards > ul > li:hover { box-shadow: none; }
+
+/* ---------- Clips (as in site.css of hansbakkerapps.nl) ---------- */
+.md-typeset figure.clip { display: block; width: auto; max-width: none; margin: 1.2rem 0 1.4rem; text-align: left; }
+.md-typeset .clip video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.md-typeset figure.clip.upright { max-width: 320px; }
+.md-typeset .clip figcaption { max-width: none; margin: 0.4rem 0 0; color: var(--muted); font-size: 0.9em; font-style: normal; text-align: left; }
+.intro-clip { position: relative; max-width: 860px; margin: 1.2rem auto 1.6rem; }
+.intro-clip video { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 10px 34px rgba(13,28,59,0.18); cursor: pointer; }
+.intro-clip button { position: absolute; right: 10px; bottom: 10px; width: 36px; height: 36px; border-radius: 50%; background: rgba(13,28,59,0.55); color: #fff; cursor: pointer; }
+.intro-clip button::before { content: ""; display: block; width: 10px; height: 12px; margin: auto; border: solid #fff; border-width: 0 3px; box-sizing: border-box; }
+.intro-clip button.paused::before { width: 0; height: 0; border: solid transparent; border-width: 7px 0 7px 12px; border-left-color: #fff; transform: translateX(2px); }
+.intro-clip button:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.beside { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 0 48px; align-items: center; margin: 1.6rem 0; }
+.beside.turned { grid-template-columns: minmax(0, 1fr) minmax(0, 320px); }
+.beside.turned > figure { order: 2; }
+@media (max-width: 680px) {
+  .beside, .beside.turned { display: flex; flex-direction: column-reverse; align-items: stretch; }
+  .md-typeset .beside figure.clip.upright { width: 100%; margin-inline: auto; }
+  .beside.turned > figure { order: 0; }
+}
+
+/* ---------- A course page ---------- */
+.md-typeset h1.pitch-hero { font-size: clamp(1.6rem, 4vw, 2.1rem); line-height: 1.15; text-wrap: balance; }
+.try-strip { background: var(--card); border-radius: 12px; padding: 1rem 1.2rem; margin: 1.6rem 0; }
+.try-strip > p:first-child { margin-top: 0; }
+
+/* The download block (overrides/partials/app-downloads.html) */
+.app-downloads { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 3rem; margin: 1.2rem 0 0.6rem; scroll-margin-top: 6rem; }
+.app-download .app-icon { display: none; }
+.app-download-text { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; }
+.app-download .app-name { font-weight: 600; font-size: 0.8rem; }
+.app-store-badge img { display: block; height: 50px; width: auto; }
+/* The theme's own buttons take the header's colour, which is white here */
+.md-typeset .md-button { display: inline-block; color: var(--navy); background: transparent; border: 1px solid var(--navy); border-radius: 10px; padding: 0.4rem 0.9rem; margin: 0 0.3rem 0.4rem 0; font-weight: 600; text-decoration: none; }
+.md-typeset .md-button--primary, .md-typeset .md-button:hover, .md-typeset .md-button:focus { color: #fff; background: #22396F; border-color: #22396F; }
+/* "Rate on the App Store" on the support pages: Apple has no badge for it, so it is an ordinary button */
+.md-typeset a.store-button, .md-typeset a.store-button:hover { display: inline-block; background: #22396F; color: #fff; border-radius: 10px; padding: 0.4rem 0.9rem; font-weight: 600; text-decoration: none; }
+
+/* ---------- FIRST100 offer ----------
+   The announcement bar (overrides/main.html) and the block on the home
+   pages, both switched by `extra.promo_first100` in mkdocs.yml; remove this
+   section with them (WORKFLOW.md, "FIRST100 offer"). */
+.md-banner { background: #22396F; color: #fff; }
+.md-banner .lm-announce, .md-banner .lm-announce:hover { display: block; text-align: center; font-size: 0.75rem; line-height: 1.4; color: #fff; }
+.lm-announce-cta { font-weight: 700; white-space: nowrap; text-decoration: underline; }
+.lm-promo { max-width: 34rem; margin: 1rem auto 1.2rem; padding: 1rem 1.2rem; background: var(--card); border: 2px solid var(--navy); border-radius: 12px; }
+.md-typeset .lm-promo p { margin: 0 0 0.4rem; }
+.md-typeset .lm-promo .lm-promo-lead { font-weight: 600; }
+.md-typeset .lm-promo .lm-promo-code { font: 700 1.8rem/1.2 ui-monospace, Menlo, monospace; letter-spacing: 0.12em; color: var(--navy); user-select: all; }
+.md-typeset a.lm-promo-button, .md-typeset a.lm-promo-button:hover { display: inline-block; background: #22396F; color: #fff; border-radius: 10px; padding: 0.4rem 0.9rem; margin: 0 0.3rem 0.3rem 0; font-weight: 600; text-decoration: none; }
+.md-typeset .lm-promo .lm-promo-valid { font-size: 0.75rem; color: var(--muted); margin: 0; }
+
+/* ---------- The line at the bottom ---------- */
+.md-footer { border-top: 1px solid var(--line); }
+.md-footer-meta { background: var(--bg); }
+.md-footer-meta__inner { justify-content: center; }
+.md-footer-meta.md-typeset .md-copyright, .md-footer-meta.md-typeset .md-copyright__highlight { color: var(--muted); font-size: 0.75rem; text-align: center; }
+html .md-footer-meta.md-typeset a { color: var(--muted); }
